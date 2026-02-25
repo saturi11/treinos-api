@@ -1,0 +1,5 @@
+# Força o Git a normalizar todas as quebras de linha para LF
+* text=auto eol=lf
+
+# Exceções (caso você tenha scripts estritos de Windows no futuro)
+*.bat eol=crlf
