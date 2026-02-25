@@ -1,8 +1,10 @@
 import "dotenv/config";
 
+import fastifySwagger from '@fastify/swagger';
+import fastifySwaggerUI from '@fastify/swagger-ui';
 import Fastify from "fastify";
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import { serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
+import { jsonSchemaTransform, serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import { z } from 'zod/v4';
 
 const app = Fastify({
@@ -12,7 +14,26 @@ const app = Fastify({
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
 
-
+await app.register(fastifySwagger, {
+    openapi: {
+      info: {
+        title: 'Treinos API',
+        description: 'API for the Treinos project',
+        version: '1.0.0',
+      },
+      servers: [
+        {
+          url: 'http://localhost:8081',
+          description: 'Local server',
+        }
+      ],
+    },
+    transform: jsonSchemaTransform,
+});
+  
+await app.register(fastifySwaggerUI, {
+    routePrefix: '/docs',
+});
 
 
 app.withTypeProvider<ZodTypeProvider>().route({
